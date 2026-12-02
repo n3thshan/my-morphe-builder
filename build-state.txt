@@ -1,5 +1,5 @@
-Facebook|SysAdminDoc/HushFacebook|-|patches-0.26.0.mpp|sha256:ba88188be1aa9c7049eb0f759e59d65315fcda16b88bf5c92c141ffe8cdf3ae6|auto
+Facebook|SysAdminDoc/HushFacebook|-|patches-0.26.0.mpp|sha256:05b3ab890fb2073ad7697d8418d3251b26c7789b53b4b43e04699975b966133e|auto
 GooglePhotos|Akash-Sriram/morphe-google-photos|-|patches-1.17.11.mpp|sha256:19e3c55610f5f98a96f4c662dceb757fcbaf658115fec6f51cc6a0cbbd3dd6e5|7.99.0.1012983279
-Notesnook|hxreborn/morphe-patches|-|patches-1.93.0.mpp|sha256:3953b0c8bac26dbd3142d4582ffeeebac88f95c7730ac2d6c101ad9abb9740bb|auto
-Pinterest|SysAdminDoc/HushPinterest|-|patches-0.0.5.mpp|sha256:1b05ac4f1140297382313dec3bd3b2ab6ee693c054b15caa0b91299a25c0285c|14.25.0
+Notesnook|hxreborn/morphe-patches|-|patches-1.95.0.mpp|sha256:54c5061266fbbb56c8e39bc07a9ea6489010ccd7fe97a4c1d63442b7ad421285|auto
+Pinterest|SysAdminDoc/HushPinterest|-|patches-0.0.5.mpp|sha256:24c1f658c316f5dc46d23fdb40c12c00c2987e488b61cba7d96f59c27bba5657|14.25.0
 Truecaller|heval99/Heval-Morphe-Patches|-|patches-3.2.0.mpp|sha256:84552e6e35fff4a8d37f559fc89c2f6ec71381202fb44eda0d829d4421f478d8|auto
