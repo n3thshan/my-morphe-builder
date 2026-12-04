@@ -13,7 +13,7 @@ Fork of [j-hc/revanced-magisk-module](https://github.com/j-hc/revanced-magisk-mo
 * The project supports the **arm64-v8a** architecture only.
 * Facebook is built from the Android 9+ build that APKPure serves: CI decodes its packed DEX files on the runner before patching (the patches officially target the Android 11+ build).
 * Google Photos is built from the newest non-experimental APKPure version its patches support (currently 8.0.0.1011730683). The GmsCore support patch is on, so it installs as `app.morphe.android.apps.photos` and needs MicroG/GmsCore on the phone.
-* Notesnook is built from the official release that matches the patches, not the newest one available (the notesnook.com link only serves "latest").
+* Notesnook is built from the official 3.4.17 release, not the newest one. Its build code differs from the patch target, so CI force-applies the patches.
 
 ## Obtainium
 

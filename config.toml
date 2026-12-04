@@ -20,6 +20,9 @@ arch = "arm64-v8a"
 # from the patches, so the build always uses the patch-compatible official APK.
 pkg-name = "com.streetwriters.notesnook"
 official-dlurl = "https://github.com/streetwriters/notesnook/releases/download/{version}-android/notesnook-arm64-v8a.apk"
+# This APK has versionCode 3148851 but the patches target 4197427, so Morphe
+# skips every patch as "incompatible". -f forces them to run anyway.
+force-patch = true
 # alternative: apkeep from APKPure (kept for later testing). WARNING: there the
 # 3.4.12/3.4.13/3.4.15 XAPKs are armeabi-v7a-only, so also pin version = "3.4.14".
 # apkpure-dlurl = "com.streetwriters.notesnook"

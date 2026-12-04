@@ -1072,7 +1072,7 @@ build_rv() {
 	local is_experimental="false"
 	if [ "$version_mode" = "experimental" ]; then is_experimental="true"; fi
 	list_patches=$(patches_list "$cli_jar" "$patches_jar" "$pkg_name" "$is_experimental") || return 1
-	local get_latest_ver=false
+	local get_latest_ver=false force_flag=false
 	if isoneof "$version_mode" "auto" "experimental"; then
 		if ! version=$(get_patch_last_supported_ver "$list_patches" "$pkg_name" "${args[included_patches]}" "$is_experimental"); then
 			epr "get_patch_last_supported_ver failed '$list_patches'"
@@ -1081,8 +1081,13 @@ build_rv() {
 	elif [ "$version_mode" = "latest" ]; then
 		get_latest_ver="true"
 		p_patcher_args+=("-f")
+		force_flag=true
 	else
 		version=$version_mode
+		p_patcher_args+=("-f")
+		force_flag=true
+	fi
+	if [ "${args[force_patch]:-false}" = "true" ] && [ "$force_flag" = false ]; then
 		p_patcher_args+=("-f")
 	fi
 	if [ $get_latest_ver = "true" ]; then
