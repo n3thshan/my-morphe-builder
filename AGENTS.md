@@ -10,7 +10,7 @@ The user is not a developer. **Write and talk in plain, simple English.** Ask qu
 
 The user uses **Notesnook**. The user's mom uses **Truecaller** and **Pinterest**. The user's uncle uses **Facebook**. Everything works today — keep it working.
 
-**Google Photos** was removed from the project on 2026-11-07 at the user's confirmation. Do not re-add it without asking.
+**Google Photos** was removed on 2026-11-07 and **re-added on 2026-12-04** with [Akash-Sriram/morphe-google-photos](https://github.com/Akash-Sriram/morphe-google-photos) patches, by the user's decision. It installs as `app.morphe.android.apps.photos` (GmsCore support) and needs MicroG on the phone.
 
 ## The flow
 
@@ -29,13 +29,13 @@ Releases contain only the changed apps, and release notes are the changelog. [Ob
 
 1. **arm64-v8a only.** Never introduce other ABIs (no armeabi-v7a, x86, x86_64, multi-AB builds) without explicit approval from the user.
 2. **Bundled keystores sign everything.** `ks.keystore` signs the final patched APKs; `ks-p12.keystore` signs the stock merge step. Do not add per-app key management. See "Signing keys" below before touching either file.
-3. **APKPure stays the Truecaller, Pinterest and Facebook source.** Do not remove the `apkpure` download source, the apkeep workflow step, or the `arm64_ok` guard. Keep `apkeep -d apk-pure` as apkeep's only download source. Notesnook keeps the official Notesnook endpoint.
+3. **APKPure stays the Truecaller, Pinterest, Facebook and Google Photos source.** Do not remove the `apkpure` download source, the apkeep workflow step, or the `arm64_ok` guard. Keep `apkeep -d apk-pure` as apkeep's only download source. Notesnook keeps the official Notesnook endpoint.
 4. **`patches-version = "latest"`** is intentional, except **Pinterest**, deliberately pinned to `v0.0.5` (and `version = "14.25.0"`) by the user (2026-11-05): newer releases target Pinterest builds APKPure does not carry, and v0.0.6+ dropped `14.25.0` support. Don't unpin it until APKPure carries a build a newer patch release supports. The user wants all apps up to date — if a pin or source lag is blocking that, **tell the user and let them decide**. Never change a pin or source on your own.
-5. **Don't bump app `version`s without checking patch support first.** Verify against the bundle's `patches-list.json` (hxreborn's for Notesnook; heval99/Heval-Morphe-Patches' for Truecaller; HushPinterest's for Pinterest; HushFacebook's for Facebook) and check the source serves that version.
+5. **Don't bump app `version`s without checking patch support first.** Verify against the bundle's `patches-list.json` (hxreborn's for Notesnook; heval99/Heval-Morphe-Patches' for Truecaller; HushPinterest's for Pinterest; HushFacebook's for Facebook; Akash-Sriram/morphe-google-photos' for Google Photos) and check the source serves that version. MGP marks 8.1.0–8.3.0 targets as experimental, so `version = "auto"` picks 8.0.0.1011730683; only switch to `experimental` if the user asks.
 6. **Agent edits files; the user pushes.** No commits or pushes unless the user explicitly asks. No `git remote` operations. No `gh` calls (there is no `gh` here).
 7. **Don't add apps without asking.** The user has not decided on more apps yet. See "Adding an app" for the procedure if the user says yes.
 8. **Download sources** are only the ones already in `config.toml`/`utils.sh` (`official-dlurl`, `apkpure-dlurl`, `direct-dlurl`, `archive-dlurl`, `apkmirror-dlurl`). No scraped or unofficial sources without the user's say-so.
-9. **No Google Photos.** It was dropped 2026-11-07. If the user wants it back, tell them it needs a decision again — including package rename `app.morphe.android.apps.photos` vs official package, and force-patching.
+9. **Google Photos uses MGP patches and the GmsCore package rename.** Re-added 2026-12-04 with `patches-source = "Akash-Sriram/morphe-google-photos"` and `version = "auto"` (no force flag). GmsCore support is on by default: the app installs as `app.morphe.android.apps.photos` and needs MicroG. Don't switch to the official package or to `experimental`/force-patched versions without asking. It was dropped on 2026-11-07 for personal reasons — removing it again needs a fresh decision.
 10. **Facebook must keep the APKPure source and the superpack desktop unpack.** Added 2026-11-15 by user decision. APKPure only serves the Android 9+ build (`com.facebook.katana` 586.0.0.52.53, minSdk 28), whose DEX files sit in a Superpack store the patcher can't read — so CI decodes the store on the runner itself, with the arm64 library running under unidbg (upstream `-Desktop` mode of `scripts/superpack-unpack.ps1`; needs JDK 21+, which the build job has). Don't change the source, `superpack_unpack()`, or the `superpack-ref` pin without asking. The pin (a main commit) exists only until a HushFacebook release ships the `-Desktop` mode; dropping it then is the planned step, but confirm with the user first. The Android 11+ build (APKMirror, the patches' official target) is behind a Cloudflare challenge and can't be scraped reliably; that stays a manual download the user hasn't wanted. An earlier attempt with an on-device decode + x86_64 emulator failed in CI (KVM) and was reverted 2026-11-12; the `-Desktop` mode is why it works now.
 
 ## Signing keys (public, on purpose)
@@ -56,7 +56,7 @@ What this means:
 |---|---|
 | `build.sh` | Entry point: parses config, fetches patch/CLI prebuilts, downloads stock APKs, patches, signs, outputs to `build/` |
 | `utils.sh` | All logic: download sources, `get_prebuilts`, `get_patch_last_supported_ver`, APKEditor merge for split bundles, signing, release-changelog assembly |
-| `config.toml` | App tables (`[Notesnook]`, `[Truecaller]`, `[Pinterest]`); see the app section |
+| `config.toml` | App tables (`[Notesnook]`, `[GooglePhotos]`, `[Truecaller]`, `[Pinterest]`, `[Facebook]`); see the app section |
 | `sig.txt` | Allowlist of stock-APK signature certs; **none of the current apps are listed**, so the check is a no-op |
 | `obtainium-import.json` | Obtainium import file for the public builds — update it when apps/packages/filters change |
 | `.github/workflows/ci.yml` | Daily cron 16:00 UTC + manual dispatch; decides whether to build; calls `build.yml` |
@@ -75,24 +75,25 @@ User keeps **`README.md`** short on purpose (rewritten 2026-11-07): apps list wi
 | App | Patch source | Version | Source of stock APK | Notes |
 |---|---|---|---|---|
 | **Notesnook** | `hxreborn/morphe-patches` (`latest`) | `auto` (highest supported, currently **3.4.15**) | Official endpoint (`official-dlurl`, 302 → official asset) | hxreborn v1.73.0: supports 3.4.12–3.4.15. If the endpoint serves something newer than patches support, the patch step fails loudly — expected; wait or pin. |
+| **Google Photos** | `Akash-Sriram/morphe-google-photos` (`latest`) | `auto` (currently **8.0.0.1011730683**) | APKPure via apkeep (`arch=arm64-v8a`) | MGP v1.19.0 supports 8.0.0–8.3.0; 8.1.0–8.3.0 are marked experimental, so `auto` picks 8.0.0. GmsCore support renames to `app.morphe.android.apps.photos` and needs MicroG. No force flag. |
 | **Truecaller** | `heval99/Heval-Morphe-Patches` (`latest`) | `auto` (currently **26.43.5**) | APKPure via apkeep | heval v2.2.0: 30 patches, **26.43.5 only**, includes GmsCore support; package stays `com.truecaller`; merged from XAPK. |
 | **Pinterest** | `SysAdminDoc/HushPinterest` (**`v0.0.5` pinned**) | **`14.25.0` pinned** | APKPure via apkeep | v0.0.5 = 23 patches, **no** GmsCore / push-notification patches (email + password login). APKPure only offers up to 14.25.0. **Temporary pin** (2026-11-05, user decision): unpin once APKPure mirrors a build a newer HushPinterest release supports, then tell the user first. |
 | **Facebook** | `SysAdminDoc/HushFacebook` (`latest`) | `auto` (currently **586.0.0.52.53**) | APKPure via apkeep (Android 9+ build) | The Android 9+ build stores its DEX files in a Superpack archive. CI decodes the store on the runner (`superpack_unpack()` in `utils.sh`, upstream `-Desktop` mode under unidbg) into the Android 11+ layout before patching — needs JDK 21+, no device/emulator. Maintainer confirmed a patched unpack works (Home/Reels), not on a phone. Not in `sig.txt` (signature check skipped). |
 
-Status as of 2026-11-15 (Facebook re-added); check patches-list.json and the APKPure API when you change anything.
+Status as of 2026-12-04 (Google Photos re-added with MGP patches); check patches-list.json and the APKPure API when you change anything.
 
 ## Building blocks and the state system
 
-- The build only happens when something changed, compared against the `update` branch. `build-state.txt` is the per-app memory (one line per app: source, patch asset, asset digest, configured version); `build.md` is only the migration fallback.
+- The build only happens when something changed, compared against the `update` branch. `build-state.txt` is the per-app memory (one line per app: source, patch asset, patch fingerprint, configured version); `build.md` is only the migration fallback. The fingerprint is still recorded for history, but **change detection compares the patch asset's release filename** (e.g. `patches-1.19.0.mpp`), not the fingerprint: the builder rewrites bundles with `extensions/shared.*`, so fingerprint comparisons rebuild those apps every day.
 - A partial release is **normal**: it contains only the apps that changed. This is why Obtainium needs `fallbackToOlderReleases: true`.
 - The daily CI: cron `0 16 * * *` UTC; GitHub delays scheduled runs (seen at ~21:00). Manual dispatch: **CI** workflow. Force a full rebuild: **Build Modules** workflow → run with `force_all = true` (the `CI` workflow has no `force_all` input).
 - The `update` branch holds `build.md`, `build-state.txt` and a long-unused `dummy-update.json`. CI owns it; don't hand-edit `build-state.txt`. To force a rebuild deliberately, use `force_all`. To reset history deliberately, delete `build-state.txt` and then manually run the **Build Modules** workflow once (the cron alone will not re-seed it).
 - Release notes are generated from the build log; they currently contain stale YouTube/MicroG lines and can show a wrong "Skipped" list (see Known issues).
 - `--config-update` in `build.sh` decides what to build. `build.yml` builds and publishes a numbered release (title `Release`).
 
-## Known issues and risks (not fixed — user decides)
+## Known issues and risks (item 1 is fixed; the rest are not — user decides)
 
-1. **Pinterest can rebuild every day.** `build-state.txt` stores the fingerprint of the downloaded patch file *after* the builder modifies it, while the change check compares it against the original release asset's fingerprint. Bundles with `extensions/shared.*` (HushPinterest v0.0.5 has one) always mismatch. (Google Photos suffered the same until it was removed.)
+1. **Fixed 2026-12-04: bundles with a shared extension could rebuild every day.** `build-state.txt` stored the fingerprint of the patch file *after* the builder modified it, while the change check compared it against GitHub's original asset fingerprint — bundles with `extensions/shared.*` (HushPinterest v0.0.5, MGP) always mismatched. Change detection now compares the release asset's filename instead. Trade-off: if a maintainer silently replaces a file under the same version name, CI won't notice — use `force_all`. Still worth watching after the next CI run.
 2. **Silent failures.** If one app fails to build, the others still ship and CI stays green; the release body may still list the failed app. Check the release's assets and the CI log when something looks off, don't trust the release text alone.
 3. **`build.yml` is named "Build Modules"** and still carries module logic; all apps are APK-only.
 4. **The "Update config" step in `build.yml` has no `GITHUB_TOKEN`**, so patch-source checks use the 60/hour anonymous GitHub API limit; if everything rate-limits, the job fails.
@@ -116,7 +117,7 @@ Status as of 2026-11-15 (Facebook re-added); check patches-list.json and the APK
 - **CI is the test suite.** Verify scripts with `bash -n build.sh utils.sh` and leave real verification to GitHub Actions. Don't claim a build works without that check (or a runner log).
 - **Config is king.** No per-app hard-coding in scripts. A new app means a `[Table]` in `config.toml`, not a code path.
 - **Docs travel with changes.** If behavior changes, update `README.md`, `obtainium-import.json` and this file in the same change. Keep releases and the release note changes in mind.
-- **Ask before expanding scope.** Do not fix issues #1–#18 above on your own; list them and let the user choose.
+- **Ask before expanding scope.** Do not fix issues #2–#18 above on your own; list them and let the user choose. (Issue #1 was fixed on 2026-12-04 with the user's approval.)
 - **Plain English in everything the user reads.** No jargon without an explanation.
 - Commit messages: only when the user asks for a commit — plain, descriptive.
 
@@ -168,14 +169,14 @@ Read the failing step's log before changing anything:
 
 ## User preferences and history
 
-- The user had Google Photos removed on 2026-11-07 for personal reasons (other apps cover it; releases stayed 3 apps).
+- The user had Google Photos removed on 2026-11-07 for personal reasons (other apps cover it; releases stayed 3 apps), then **re-added it on 2026-12-04** with MGP patches. They chose `version = "auto"` (8.0.0.1011730683) over the experimental 8.3.0, and chose to compare patch release filenames instead of fingerprints to stop daily rebuilds.
 - **Facebook was re-added on 2026-11-15 by user decision** (it had been dropped, then re-added 2026-11-12 and reverted after a KVM/emulator failure on GitHub Actions). The unlock was HushFacebook's `-Desktop` superpack unpacker: the store decodes on the runner itself under unidbg, no device or emulator. The user wants it for the user's uncle. The maintainer confirmed a patched unpack works (Home/Reels); the Android 9/10 phone case is untested.
 - The user wants every app kept up to date as far as sources allow; temporary pins (Pinterest) are forced by source lag, not taste. **If a pin can be relaxed, tell the user — they will decide.**
 - The user's mom uses Truecaller and Pinterest; they should keep working.
 - Keep upstream sync **once in a while**, deliberately — agents propose, the user merges.
-- Upstream **HushPinterest and HushFacebook are not the user's project** — treat them as third-party sources.
+- Upstream **HushPinterest, HushFacebook and Akash-Sriram/morphe-google-photos are not the user's project** — treat them as third-party sources.
 - User notifications: GitHub emails are enough; no other channel needed.
-- Repo created 2026-11-04; releases 1–9 as of 2026-11-07, all 9 CI runs green; Facebook re-added 2026-11-15; sole maintainer **n3thshan**; issues enabled but none open.
+- Repo created 2026-11-04; releases 1–9 as of 2026-11-07, all 9 CI runs green; Facebook re-added 2026-11-15; Google Photos re-added 2026-12-04; sole maintainer **n3thshan**; issues enabled but none open.
 
 ## When unsure
 

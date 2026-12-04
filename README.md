@@ -7,11 +7,13 @@ Fork of [j-hc/revanced-magisk-module](https://github.com/j-hc/revanced-magisk-mo
 * On a daily schedule, the set of APKs are fetched and then built with their relevant Morphe patches automatically in the cloud. No need to locally build apps. It is recommended to use this repo with [[#Obtainium]]. 
 * It currently builds the following apps:
 	* **Facebook** – [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook)
+	* **Google Photos** – [Akash-Sriram/morphe-google-photos](https://github.com/Akash-Sriram/morphe-google-photos)
 	* **Notesnook** – [hxreborn/morphe-patches](https://github.com/hxreborn/morphe-patches)
 	* **Pinterest** – [SysAdminDoc/HushPinterest](https://github.com/SysAdminDoc/HushPinterest)
 	* **Truecaller** – [heval99/Heval-Morphe-Patches](https://github.com/heval99/Heval-Morphe-Patches)
 * The project supports the **arm64-v8a** architecture only.
 * Facebook is built from the Android 9+ build that APKPure serves: CI decodes its packed DEX files on the runner before patching (the patches officially target the Android 11+ build).
+* Google Photos is built from the newest non-experimental APKPure version its patches support (currently 8.0.0.1011730683). The GmsCore support patch is on, so it installs as `app.morphe.android.apps.photos` and needs MicroG/GmsCore on the phone.
 
 ## Obtainium
 

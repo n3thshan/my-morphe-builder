@@ -1,5 +1,5 @@
 # my-morphe-builder - builds patched APKs with Morphe patches
-# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushPinterest and https://github.com/SysAdminDoc/HushFacebook
+# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushPinterest, https://github.com/SysAdminDoc/HushFacebook and https://github.com/Akash-Sriram/morphe-google-photos
 # see CONFIG.md for the full list of options
 enable-module-update = false # release-only flow, no Magisk module update manifests
 parallel-jobs = 1
@@ -21,6 +21,27 @@ official-dlurl = "https://notesnook.com/api/v1/releases/android/latest/arm64-v8a
 # alternative: apkeep from APKPure (kept for later testing). WARNING: there the
 # 3.4.12/3.4.13/3.4.15 XAPKs are armeabi-v7a-only, so also pin version = "3.4.14".
 # apkpure-dlurl = "com.streetwriters.notesnook"
+
+[GooglePhotos]
+app-name = "Google Photos"
+build-mode = "apk"
+patches-source = "Akash-Sriram/morphe-google-photos"
+patches-version = "latest"
+cli-source = "MorpheApp/morphe-cli"
+cli-version = "latest"
+# MGP v1.19.0 supports 8.0.0.1011730683 through 8.3.0.1032258758, but marks
+# 8.1.0-8.3.0 as experimental in patches-list.json. 'auto' skips experimental
+# targets, so it resolves to 8.0.0.1011730683 - the newest patch-supported
+# version APKPure serves. No force flag: a version outside the patch list
+# fails the patch step loudly instead of shipping a best-effort build.
+version = "auto"
+# APKPure serves Google Photos with separate arm64-v8a and non-arm64 builds;
+# apkeep is given arch=arm64-v8a and the arm64_ok guard rejects a wrong bundle.
+arch = "arm64-v8a"
+apkpure-dlurl = "com.google.android.apps.photos"
+# GmsCore support is on by default and renames the app to
+# app.morphe.android.apps.photos - the phone needs MicroG/GmsCore installed.
+# 'Custom branding' is off by default, so the name and icon stay stock.
 
 [Truecaller]
 app-name = "Truecaller"

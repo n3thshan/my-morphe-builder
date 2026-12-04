@@ -360,8 +360,11 @@ config_update() {
 		if [ -n "$state_line" ]; then
 			if [ "$state_src" != "$PATCHES_SRC" ]; then
 				changed=true reason="patch source changed"
-			elif [ -n "$state_digest" ] && [ "$state_digest" != "-" ] && [ -n "$DIGEST" ] && [ "$DIGEST" != "-" ] && [ "$state_digest" != "$DIGEST" ]; then
-				changed=true reason="patches updated"
+			# Compare the release asset name (it carries the patch version,
+			# e.g. patches-1.19.0.mpp), not its fingerprint. The builder rewrites
+			# extensions/shared.* in the downloaded bundle, so the fingerprint
+			# saved after a build never matches GitHub's original one - comparing
+			# them rebuilds bundles with a shared extension on every single run.
 			elif [ "$state_name" != "$NAME" ]; then
 				changed=true reason="patches updated"
 			elif [ "$CFG_VER" != "$state_cfgver" ]; then
