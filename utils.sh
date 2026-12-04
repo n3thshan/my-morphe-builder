@@ -6,6 +6,8 @@ TEMP_DIR="temp"
 BIN_DIR="bin"
 BUILD_DIR="build"
 DL_SRCS=("direct" "archive" "apkmirror" "apkpure" "official")
+# concrete version CI resolved from the patches, used by official-dlurl's {version}
+__OFFICIAL_VERSION__=""
 
 if [ "${GITHUB_TOKEN-}" ]; then GH_HEADER="Authorization: token ${GITHUB_TOKEN}"; else GH_HEADER=; fi
 NEXT_VER_CODE=${NEXT_VER_CODE:-$(date +'%Y%m%d')}
@@ -939,13 +941,27 @@ dl_apkpure() {
 	fi
 }
 # -------------------- official --------------------
-# Official app downloads: config option 'official-dlurl' points directly at the
-# vendor's download endpoint (e.g. Notesnook's API, which 302-redirects to the
-# official GitHub release asset). 'pkg-name' must be set in the config as well.
-# Note: when the endpoint serves a version newer than the patches support, the
-# patch step fails loudly - that's expected; wait for a patch update or pin 'version'.
+# Official app downloads: config option 'official-dlurl' points at the vendor's
+# download endpoint. It may contain a {version} placeholder, replaced with the
+# version CI resolved from the patches - needed when the endpoint only serves
+# 'latest' but the patches support an older version. 'pkg-name' must still be
+# set in the config.
+official_url() {
+	local url=$1 v=${__OFFICIAL_VERSION__:-}
+	if [[ "$url" == *'{version}'* ]]; then
+		if [ -z "$v" ]; then
+			epr "official-dlurl needs a version, but none was resolved for this build"
+			return 1
+		fi
+		printf '%s' "${url//\{version\}/$v}"
+	else
+		printf '%s' "$url"
+	fi
+}
 get_official_resp() {
-	__OFFICIAL_URL__=$(sed 's/[[:space:]]//g' <<<"$1")
+	local url
+	url=$(official_url "$1") || return 1
+	__OFFICIAL_URL__=$(sed 's/[[:space:]]//g' <<<"$url")
 	local code
 	# 1-byte ranged GET: works even on signed asset URLs that dislike HEAD
 	code=$(curl -s -o /dev/null -w "%{http_code}" -L --connect-timeout 10 --retry 1 -r 0-0 "$__OFFICIAL_URL__" || :)
@@ -966,6 +982,7 @@ get_official_pkg_name() {
 dl_official() {
 	local url=$1 version=${2// /} output=$3 arch=$4 _dpi=$5
 	version="${version#v}"
+	url=$(official_url "$url") || return 1
 	if ! req "$url" "$output"; then
 		epr "Could not download the official APK from '$url'"
 		return 1
@@ -1080,6 +1097,10 @@ build_rv() {
 	if [ -z "$version" ]; then
 		epr "empty version, not building ${table}."
 		return 0
+	fi
+	__OFFICIAL_VERSION__="$version"
+	if [[ "${args[official_dlurl]:-}" == *'{version}'* ]]; then
+		pr "Using the patch-compatible stock APK for ${table} (not the source's latest)"
 	fi
 
 	if [ "$mode_arg" = module ]; then

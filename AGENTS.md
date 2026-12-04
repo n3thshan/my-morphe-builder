@@ -29,7 +29,7 @@ Releases contain only the changed apps, and release notes are the changelog. [Ob
 
 1. **arm64-v8a only.** Never introduce other ABIs (no armeabi-v7a, x86, x86_64, multi-AB builds) without explicit approval from the user.
 2. **Bundled keystores sign everything.** `ks.keystore` signs the final patched APKs; `ks-p12.keystore` signs the stock merge step. Do not add per-app key management. See "Signing keys" below before touching either file.
-3. **APKPure stays the Truecaller, Facebook and Google Photos source.** Do not remove the `apkpure` download source, the apkeep workflow step, or the `arm64_ok` guard. Keep `apkeep -d apk-pure` as apkeep's only download source. Notesnook keeps the official Notesnook endpoint.
+3. **APKPure stays the Truecaller, Facebook and Google Photos source.** Do not remove the `apkpure` download source, the apkeep workflow step, or the `arm64_ok` guard. Keep `apkeep -d apk-pure` as apkeep's only download source. Notesnook uses `official-dlurl`: on 2026-12-04 the user approved switching it to the official GitHub release with a `{version}` placeholder, because the notesnook.com API only serves `latest`/`beta` and cannot serve the patch-compatible version.
 4. **`patches-version = "latest"`** is intentional for every app. The user wants all apps up to date — if a source lag is blocking that, **tell the user and let them decide**. Never change a pin or source on your own.
 5. **Don't bump app `version`s without checking patch support first.** Verify against the bundle's `patches-list.json` (hxreborn's for Notesnook; heval99/Heval-Morphe-Patches' for Truecaller; HushFacebook's for Facebook; Akash-Sriram/morphe-google-photos' for Google Photos) and check the source serves that version. MGP marks 8.1.0–8.3.0 targets as experimental, so `version = "auto"` picks 8.0.0.1011730683; only switch to `experimental` if the user asks.
 6. **Agent edits files; the user pushes.** No commits or pushes unless the user explicitly asks. No `git remote` operations. No `gh` calls (there is no `gh` here).
@@ -74,7 +74,7 @@ User keeps **`README.md`** short on purpose (rewritten 2026-11-07): apps list wi
 
 | App | Patch source | Version | Source of stock APK | Notes |
 |---|---|---|---|---|
-| **Notesnook** | `hxreborn/morphe-patches` (`latest`) | `auto` (highest supported, currently **3.4.15**) | Official endpoint (`official-dlurl`, 302 → official asset) | hxreborn v1.73.0: supports 3.4.12–3.4.15. If the endpoint serves something newer than patches support, the patch step fails loudly — expected; wait or pin. |
+| **Notesnook** | `hxreborn/morphe-patches` (`latest`) | `auto` (highest supported, currently **3.4.17**) | Official GitHub release via `official-dlurl` with `{version}` (same asset the notesnook.com API points to) | hxreborn v1.96.0: supports 3.4.12–3.4.17. The notesnook.com API only serves `latest` (3.4.18) and cannot serve 3.4.17, so CI downloads the exact patch-compatible release. No force flag. |
 | **Google Photos** | `Akash-Sriram/morphe-google-photos` (`latest`) | `auto` (currently **8.0.0.1011730683**) | APKPure via apkeep (`arch=arm64-v8a`) | MGP v1.19.0 supports 8.0.0–8.3.0; 8.1.0–8.3.0 are marked experimental, so `auto` picks 8.0.0. GmsCore support renames to `app.morphe.android.apps.photos` and needs MicroG. No force flag. |
 | **Truecaller** | `heval99/Heval-Morphe-Patches` (`latest`) | `auto` (currently **26.43.5**) | APKPure via apkeep | heval v2.2.0: 30 patches, **26.43.5 only**, includes GmsCore support; package stays `com.truecaller`; merged from XAPK. |
 | **Facebook** | `SysAdminDoc/HushFacebook` (`latest`) | `auto` (currently **586.0.0.52.53**) | APKPure via apkeep (Android 9+ build) | The Android 9+ build stores its DEX files in a Superpack archive. CI decodes the store on the runner (`superpack_unpack()` in `utils.sh`, upstream `-Desktop` mode under unidbg) into the Android 11+ layout before patching — needs JDK 21+, no device/emulator. Maintainer confirmed a patched unpack works (Home/Reels), not on a phone. Not in `sig.txt` (signature check skipped). |
@@ -129,6 +129,8 @@ Status as of 2026-12-04 (Google Photos re-added with MGP patches; Pinterest remo
 3. Update `config.toml`; update `README.md` / `obtainium-import.json` / this file if anything user-visible changes.
 4. Verify with `bash -n build.sh utils.sh`. The user must push and let CI verify the real build.
 
+`config_update` ignores `official-dlurl` (like the keys in issue #6), so changing only that link needs one **Build Modules** run with `force_all = true` to publish the new version.
+
 APKPure coverage check (the same endpoint apkeep uses):
 
 ```
@@ -165,10 +167,12 @@ Read the failing step's log before changing anything:
 - **Force a full rebuild:** run the **Build Modules** workflow with `force_all = true`.
 - **Reset the state file:** delete `build-state.txt` on the `update` branch deliberately, then run **Build Modules** once — it will re-seed the file. Never edit it by hand.
 - The `CI` workflow (cron/manual) has no `force_all` input; don't add one or rewire triggers without the user asking.
+- Changing only `official-dlurl` (e.g. Notesnook's `{version}` link) also needs `force_all` once; `config_update` does not watch download URLs.
 
 ## User preferences and history
 
 - The user had Google Photos removed on 2026-11-07 for personal reasons (other apps cover it; releases stayed 3 apps), then **re-added it on 2026-12-04** with MGP patches. They chose `version = "auto"` (8.0.0.1011730683) over the experimental 8.3.0, and chose to compare patch release filenames instead of fingerprints to stop daily rebuilds.
+- **Notesnook (2026-12-04):** the user chose to download the patch-compatible stock APK from the official GitHub release via `official-dlurl = ".../{version}-android/notesnook-arm64-v8a.apk"` with `version = "auto"`, because the notesnook.com API only serves latest/beta. CI builds 3.4.17 instead of failing on 3.4.18.
 - **Facebook was re-added on 2026-11-15 by user decision** (it had been dropped, then re-added 2026-11-12 and reverted after a KVM/emulator failure on GitHub Actions). The unlock was HushFacebook's `-Desktop` superpack unpacker: the store decodes on the runner itself under unidbg, no device or emulator. The user wants it for the user's uncle. The maintainer confirmed a patched unpack works (Home/Reels); the Android 9/10 phone case is untested.
 - The user wants every app kept up to date as far as sources allow. **If a pin can be relaxed, tell the user — they will decide.**
 - The user's mom uses Truecaller; it should keep working.
