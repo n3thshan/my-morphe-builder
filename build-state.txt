@@ -3,3 +3,4 @@ GooglePhotos|Akash-Sriram/morphe-google-photos|-|patches-1.19.0.mpp|sha256:66f7e
 Notesnook|hxreborn/morphe-patches|-|patches-1.97.0.mpp|sha256:336bfdbd1acc15c32dcd868e8ba82179801235ab55d4b4a40b292055513433ae|auto
 Pinterest|SysAdminDoc/HushPinterest|-|patches-0.0.5.mpp|sha256:cc520fce5a6de00dc6c83a61cff838107f19f0e0c5a50f607d84ce3cffaff65b|14.25.0
 Truecaller|heval99/Heval-Morphe-Patches|-|patches-3.2.0.mpp|sha256:84552e6e35fff4a8d37f559fc89c2f6ec71381202fb44eda0d829d4421f478d8|auto
+WhatsApp|mich111discord/MightyMichs-Patches|-|patches-1.19.0.mpp|sha256:bfcb1cc2509e22fa0d2d27efa759830f6305e89e863e0e67724d110d7dbeffec|auto
