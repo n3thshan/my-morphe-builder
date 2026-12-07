@@ -65,7 +65,7 @@ apkpure-dlurl = "com.truecaller"
 
 [Facebook]
 # HushFacebook patches officially support only the Android 11+ builds of
-# 586.0.0.52.53 (APKMirror). APKPure only serves the Android 9+ build, whose
+# 588.0.0.42.55 (APKMirror). APKPure only serves the Android 9+ build, whose
 # DEX files sit in a Superpack store the patcher can't read - so after the
 # APK is downloaded and merged, CI decodes its store on the runner itself,
 # with the arm64 library running under unidbg (the upstream -Desktop mode of
@@ -77,9 +77,13 @@ patches-source = "SysAdminDoc/HushFacebook"
 patches-version = "latest"
 cli-source = "MorpheApp/morphe-cli"
 cli-version = "latest"
-version = "auto" # resolves to 586.0.0.52.53 (highest version the patches support)
+version = "auto" # resolves to 588.0.0.42.55 (highest version the patches support)
 arch = "arm64-v8a"
 apkpure-dlurl = "com.facebook.katana"
+# This APKPure (Android 9+) build has a different build code than the Android
+# 11+ build the patches target, so Morphe skips every patch as "incompatible".
+# -f forces the patches to apply anyway (same kind of fix as Notesnook).
+force-patch = true
 # runs the upstream superpack desktop unpacker after the download+merge
 # step, before patching. No phone or emulator needed.
 superpack-unpack = true
