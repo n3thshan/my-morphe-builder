@@ -8,7 +8,7 @@ Guidance for AI agents working in this repository. Read this before making any c
 
 The user is not a developer. **Write and talk in plain, simple English.** Ask questions instead of guessing. Do only what the user asks. Keep answers short.
 
-The user uses **Notesnook**. The user's mom uses **Truecaller**. The user's uncle uses **Facebook**. Everything works today — keep it working. **WhatsApp** was added on 2026-12-04 by user decision, with `mich111discord/MightyMichs-Patches` patches. It keeps the `com.whatsapp` package, so it replaces the official app; the "Typing indicator" patch is turned on.
+The user uses **Notesnook**. The user's mom uses **Truecaller**. The user's uncle uses **Facebook**. Everything works today — keep it working.
 
 **Google Photos** was removed on 2026-11-07 and **re-added on 2026-12-04** with [Akash-Sriram/morphe-google-photos](https://github.com/Akash-Sriram/morphe-google-photos) patches, by the user's decision. It installs as `app.morphe.android.apps.photos` (GmsCore support) and needs MicroG on the phone.
 
@@ -29,15 +29,14 @@ Releases contain only the changed apps, and release notes are the changelog. [Ob
 
 1. **arm64-v8a only.** Never introduce other ABIs (no armeabi-v7a, x86, x86_64, multi-AB builds) without explicit approval from the user.
 2. **Bundled keystores sign everything.** `ks.keystore` signs the final patched APKs; `ks-p12.keystore` signs the stock merge step. Do not add per-app key management. See "Signing keys" below before touching either file.
-3. **APKPure stays the Truecaller, Facebook, Google Photos and WhatsApp source.** Do not remove the `apkpure` download source, the apkeep workflow step, or the `arm64_ok` guard. Keep `apkeep -d apk-pure` as apkeep's only download source. Notesnook uses `official-dlurl`: on 2026-12-04 the user approved switching it to the official GitHub release with a `{version}` placeholder, because the notesnook.com API only serves `latest`/`beta` and cannot serve the patch-compatible version.
+3. **APKPure stays the Truecaller, Facebook and Google Photos source.** Do not remove the `apkpure` download source, the apkeep workflow step, or the `arm64_ok` guard. Keep `apkeep -d apk-pure` as apkeep's only download source. Notesnook uses `official-dlurl`: on 2026-12-04 the user approved switching it to the official GitHub release with a `{version}` placeholder, because the notesnook.com API only serves `latest`/`beta` and cannot serve the patch-compatible version.
 4. **`patches-version = "latest"`** is intentional for every app. The user wants all apps up to date — if a source lag is blocking that, **tell the user and let them decide**. Never change a pin or source on your own.
-5. **Don't bump app `version`s without checking patch support first.** Verify against the bundle's `patches-list.json` (hxreborn's for Notesnook; heval99/Heval-Morphe-Patches' for Truecaller; HushFacebook's for Facebook; Akash-Sriram/morphe-google-photos' for Google Photos; mich111discord/MightyMichs-Patches' for WhatsApp) and check the source serves that version. MGP marks 8.1.0–8.3.0 targets as experimental, so `version = "auto"` picks 8.0.0.1011730683; only switch to `experimental` if the user asks.
+5. **Don't bump app `version`s without checking patch support first.** Verify against the bundle's `patches-list.json` (hxreborn's for Notesnook; heval99/Heval-Morphe-Patches' for Truecaller; HushFacebook's for Facebook; Akash-Sriram/morphe-google-photos' for Google Photos) and check the source serves that version. MGP marks 8.1.0–8.3.0 targets as experimental, so `version = "auto"` picks 8.0.0.1011730683; only switch to `experimental` if the user asks.
 6. **Agent edits files; the user pushes.** No commits or pushes unless the user explicitly asks. No `git remote` operations. No `gh` calls (there is no `gh` here).
-7. **Don't add apps without asking.** Only the apps in "Current apps" are approved (WhatsApp was added 2026-12-04). See "Adding an app" for the procedure if the user says yes.
+7. **Don't add apps without asking.** Only the apps in "Current apps" are approved. See "Adding an app" for the procedure if the user says yes.
 8. **Download sources** are only the ones already in `config.toml`/`utils.sh` (`official-dlurl`, `apkpure-dlurl`, `direct-dlurl`, `archive-dlurl`, `apkmirror-dlurl`). No scraped or unofficial sources without the user's say-so.
 9. **Google Photos uses MGP patches and the GmsCore package rename.** Re-added 2026-12-04 with `patches-source = "Akash-Sriram/morphe-google-photos"` and `version = "auto"` (no force flag). GmsCore support is on by default: the app installs as `app.morphe.android.apps.photos` and needs MicroG. Don't switch to the official package or to `experimental`/force-patched versions without asking. It was dropped on 2026-11-07 for personal reasons — removing it again needs a fresh decision.
 10. **Facebook must keep the APKPure source and the superpack desktop unpack.** Added 2026-11-15 by user decision. APKPure only serves the Android 9+ build (`com.facebook.katana` 588.0.0.42.55, minSdk 28), whose DEX files sit in a Superpack store the patcher can't read — so CI decodes the store on the runner itself, with the arm64 library running under unidbg (upstream `-Desktop` mode of `scripts/superpack-unpack.ps1`; needs JDK 21+, which the build job has). Don't change the source, `superpack_unpack()`, or the `superpack-ref` pin without asking. The pin (a main commit) exists only until a HushFacebook release ships the `-Desktop` mode; dropping it then is the planned step, but confirm with the user first. The Android 11+ build (APKMirror, the patches' official target) is behind a Cloudflare challenge and can't be scraped reliably; that stays a manual download the user hasn't wanted. An earlier attempt with an on-device decode + x86_64 emulator failed in CI (KVM) and was reverted 2026-11-12; the `-Desktop` mode is why it works now.
-11. **WhatsApp keeps the `com.whatsapp` package and the "Typing indicator" patch on.** Added 2026-12-04 by user decision with `mich111discord/MightyMichs-Patches` (`latest`), `version = "auto"` (2.26.47.82 today), APKPure via apkeep, no force flag. Don't rename the package or turn the typing patch off without asking. The patch author warns about ban risk from protocol changes — test new builds with a secondary account. The bundle is AI-generated; treat it as a third-party source.
 
 ## Signing keys (public, on purpose)
 
@@ -57,7 +56,7 @@ What this means:
 |---|---|
 | `build.sh` | Entry point: parses config, fetches patch/CLI prebuilts, downloads stock APKs, patches, signs, outputs to `build/` |
 | `utils.sh` | All logic: download sources, `get_prebuilts`, `get_patch_last_supported_ver`, APKEditor merge for split bundles, signing, release-changelog assembly |
-| `config.toml` | App tables (`[Notesnook]`, `[GooglePhotos]`, `[Truecaller]`, `[Facebook]`, `[WhatsApp]`); see the app section |
+| `config.toml` | App tables (`[Notesnook]`, `[GooglePhotos]`, `[Truecaller]`, `[Facebook]`); see the app section |
 | `sig.txt` | Allowlist of stock-APK signature certs; **none of the current apps are listed**, so the check is a no-op |
 | `obtainium-import.json` | Obtainium import file for the public builds — update it when apps/packages/filters change |
 | `.github/workflows/ci.yml` | Daily cron 16:00 UTC + manual dispatch; decides whether to build; calls `build.yml` |
@@ -79,9 +78,8 @@ User keeps **`README.md`** short on purpose (rewritten 2026-11-07): apps list wi
 | **Google Photos** | `Akash-Sriram/morphe-google-photos` (`latest`) | `auto` (currently **8.0.0.1011730683**) | APKPure via apkeep (`arch=arm64-v8a`) | MGP v1.19.0 supports 8.0.0–8.3.0; 8.1.0–8.3.0 are marked experimental, so `auto` picks 8.0.0. GmsCore support renames to `app.morphe.android.apps.photos` and needs MicroG. No force flag. |
 | **Truecaller** | `heval99/Heval-Morphe-Patches` (`latest`) | `auto` (currently **26.43.5**) | APKPure via apkeep | heval v2.2.0: 30 patches, **26.43.5 only**, includes GmsCore support; package stays `com.truecaller`; merged from XAPK. |
 | **Facebook** | `SysAdminDoc/HushFacebook` (`latest`) | `auto` (currently **588.0.0.42.55**) | APKPure via apkeep (Android 9+ build) | The Android 9+ build stores its DEX files in a Superpack archive. CI decodes the store on the runner (`superpack_unpack()` in `utils.sh`, upstream `-Desktop` mode under unidbg) into the Android 11+ layout before patching — needs JDK 21+, no device/emulator. APKPure's Android 9+ build has a different build code than the Android 11+ build the patches target, so `force-patch = true` is set (without it Morphe applies 0 patches). Maintainer confirmed a patched unpack works (Home/Reels), not on a phone. Not in `sig.txt` (signature check skipped). |
-| **WhatsApp** | `mich111discord/MightyMichs-Patches` (`latest`) | `auto` (currently **2.26.47.82**) | APKPure via apkeep (`arch=arm64-v8a`) | v1.19.0 has 13 WhatsApp patches; normal targets are 2.26.47.82 / 2.26.46.82 plus older ones, some marked experimental (`auto` skips them). Package stays `com.whatsapp` — replaces the official app. "Typing indicator" is off by default in the bundle, turned on with `included-patches = "\"Typing indicator\""` (same quoted format as Facebook's excluded patch). Default-on patches: no read receipts, keep deleted messages, view-once media, no Meta AI, version bypass, local backup. No force flag. Patch author warns of ban risk from protocol changes. |
 
-Status as of 2026-12-04 (Google Photos re-added with MGP patches; WhatsApp added with MightyMichs patches; Pinterest removed by user decision); check patches-list.json and the APKPure API when you change anything.
+Status as of 2026-12-04 (Google Photos re-added with MGP patches; Pinterest removed by user decision); check patches-list.json and the APKPure API when you change anything.
 
 ## Building blocks and the state system
 
@@ -177,13 +175,12 @@ Read the failing step's log before changing anything:
 - The user had Google Photos removed on 2026-11-07 for personal reasons (other apps cover it; releases stayed 3 apps), then **re-added it on 2026-12-04** with MGP patches. They chose `version = "auto"` (8.0.0.1011730683) over the experimental 8.3.0, and chose to compare patch release filenames instead of fingerprints to stop daily rebuilds.
 - **Notesnook (2026-12-04):** the user chose to download the patch-compatible stock APK from the official GitHub release via `official-dlurl = ".../{version}-android/notesnook-arm64-v8a.apk"` with `version = "auto"`, because the notesnook.com API only serves latest/beta. The user then chose `force-patch = true` after the CI log showed "Applying 0 patches": that GitHub APK has versionCode 3148851 while the patches target 4197427, so Morphe skipped both patches.
 - **Facebook was re-added on 2026-11-15 by user decision** (it had been dropped, then re-added 2026-11-12 and reverted after a KVM/emulator failure on GitHub Actions). The unlock was HushFacebook's `-Desktop` superpack unpacker: the store decodes on the runner itself under unidbg, no device or emulator. The user wants it for the user's uncle. The maintainer confirmed a patched unpack works (Home/Reels); the Android 9/10 phone case is untested.
-- **WhatsApp (2026-12-04):** the user chose to add it with `mich111discord/MightyMichs-Patches` (`latest`) and APKPure, `version = "auto"` (2.26.47.82). They chose to keep the `com.whatsapp` package (replace the official app) and to turn on the "Typing indicator" patch, which is off by default. Don't rename the package or drop that patch without asking.
 - The user wants every app kept up to date as far as sources allow. **If a pin can be relaxed, tell the user — they will decide.**
 - The user's mom uses Truecaller; it should keep working.
 - Keep upstream sync **once in a while**, deliberately — agents propose, the user merges.
-- Upstream **HushFacebook, Akash-Sriram/morphe-google-photos and mich111discord/MightyMichs-Patches are not the user's project** — treat them as third-party sources. MightyMichs patches are AI-generated; check new versions carefully.
+- Upstream **HushFacebook and Akash-Sriram/morphe-google-photos are not the user's project** — treat them as third-party sources.
 - User notifications: GitHub emails are enough; no other channel needed.
-- Repo created 2026-11-04; releases 1–9 as of 2026-11-07, all 9 CI runs green; Facebook re-added 2026-11-15; Google Photos re-added 2026-12-04; WhatsApp added 2026-12-04; sole maintainer **n3thshan**; issues enabled but none open.
+- Repo created 2026-11-04; releases 1–9 as of 2026-11-07, all 9 CI runs green; Facebook re-added 2026-11-15; Google Photos re-added 2026-12-04; sole maintainer **n3thshan**; issues enabled but none open.
 
 ## When unsure
 

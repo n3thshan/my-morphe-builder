@@ -1,5 +1,5 @@
 # my-morphe-builder - builds patched APKs with Morphe patches
-# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushFacebook, https://github.com/Akash-Sriram/morphe-google-photos and https://github.com/mich111discord/MightyMichs-Patches
+# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushFacebook and https://github.com/Akash-Sriram/morphe-google-photos
 # see CONFIG.md for the full list of options
 enable-module-update = false # release-only flow, no Magisk module update manifests
 parallel-jobs = 1
@@ -101,23 +101,3 @@ excluded-patches = "\"Tab bar at the bottom\""
 # -Desktop ships, drop this line and the unpacker follows the patches'
 # release tag instead.
 superpack-ref = "2301cfafe97fe75510700c3d872ef7987d4183c4"
-
-[WhatsApp]
-app-name = "WhatsApp"
-build-mode = "apk"
-patches-source = "mich111discord/MightyMichs-Patches"
-patches-version = "latest"
-cli-source = "MorpheApp/morphe-cli"
-cli-version = "latest"
-# MightyMichs v1.19.0 supports WhatsApp 2.26.47.82 (newest normal target),
-# 2.26.46.82 and older builds; the 2.26.46.0 / 2.26.43.x / 2.26.44.70 targets
-# are marked experimental in patches-list.json. 'auto' skips experimental, so
-# it resolves to 2.26.47.82, which APKPure still serves. No force flag.
-version = "auto"
-arch = "arm64-v8a"
-apkpure-dlurl = "com.whatsapp"
-# The package stays com.whatsapp (the bundle's "Change package name" patch is
-# off by default), so the patched app replaces the official one.
-# "Typing indicator" is off by default in the bundle; the user asked for it on.
-# Quoted name format matches Facebook's excluded-patches line.
-included-patches = "\"Typing indicator\""
