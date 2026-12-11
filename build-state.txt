@@ -1,6 +1,6 @@
 Facebook|SysAdminDoc/HushFacebook|-|patches-0.27.0.mpp|sha256:1425af0152140d622a8f2dfc87d17d4c998f74dfc07c079f38821d94b4783a4c|auto
 GooglePhotos|Akash-Sriram/morphe-google-photos|-|patches-1.19.0.mpp|sha256:667ff9b022ab74fc289552f60b9339b1d730ddf861c62551519dcd46e7d85b9e|auto
-Notesnook|hxreborn/morphe-patches|-|patches-1.101.0.mpp|sha256:3882ca991673dbc2818501c266170df22887b56e0d2e337d7f61170348f3587e|auto
+Notesnook|hxreborn/morphe-patches|-|patches-1.102.0.mpp|sha256:7304ae444132604007fc6f99065c14b70b621122eebbf0a4f35fa9e8172c0124|auto
 Pinterest|SysAdminDoc/HushPinterest|-|patches-0.0.5.mpp|sha256:cc520fce5a6de00dc6c83a61cff838107f19f0e0c5a50f607d84ce3cffaff65b|14.25.0
 Truecaller|heval99/Heval-Morphe-Patches|-|patches-3.3.0.mpp|sha256:606b769a1ff248e20cd1cf7e5447064999e85af395794adfac3a7fb0e6afdd51|auto
 WhatsApp|mich111discord/MightyMichs-Patches|-|patches-1.19.0.mpp|sha256:bfcb1cc2509e22fa0d2d27efa759830f6305e89e863e0e67724d110d7dbeffec|auto
