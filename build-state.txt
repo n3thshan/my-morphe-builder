@@ -1,5 +1,5 @@
-Facebook|SysAdminDoc/HushFacebook|-|patches-0.28.0.mpp|sha256:ab8aa41539ced7788983df3d1f00f02563a7d4f71fe17024493a52b93ea4ff08|auto
-GooglePhotos|Akash-Sriram/morphe-google-photos|-|patches-1.20.0.mpp|sha256:cfef0811a3067d61e3f7e2cdbc47e33ef14c6642765268f6c5121d0033608715|auto
+Facebook|SysAdminDoc/HushFacebook|-|patches-0.28.0.mpp|sha256:a07d6ed77201fab8b54d7e2cd40dd1427362ad9cdca0ada8948c83515ec947a7|auto
+GooglePhotos|Akash-Sriram/morphe-google-photos|-|patches-1.20.0.mpp|sha256:88df3f6ed275f124f18da85d94c9949383ed5233c45696e04b62453f3f4041d6|auto
 Notesnook|hxreborn/morphe-patches|-|patches-1.107.0.mpp|sha256:37091c741b4af95cda4ae9d861ebc739c6f42055a14d377cfa3a01fec7dec40e|auto
 Pinterest|SysAdminDoc/HushPinterest|-|patches-0.0.5.mpp|sha256:cc520fce5a6de00dc6c83a61cff838107f19f0e0c5a50f607d84ce3cffaff65b|14.25.0
 Truecaller|heval99/Heval-Morphe-Patches|-|patches-3.4.0.mpp|sha256:647b22c914ef52ed8f6d47e87758275878c3ea112b38ade287012376db5cd87b|auto
