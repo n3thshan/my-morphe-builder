@@ -80,7 +80,16 @@ jobs:
 
       - name: Build modules/APKs
         if: steps.update_cfg.outputs.SKIP != 'true'
-        run: if [ -f "config.json" ]; then bash ./build.sh config.json; else bash ./build.sh config.toml; fi
+        # Save the full build output to build-log.txt (uploaded as an
+        # artifact below) while still showing it in the job log.
+        # pipefail makes the step fail if build.sh fails, not just tee.
+        run: |
+          set -o pipefail
+          if [ -f "config.json" ]; then
+            bash ./build.sh config.json 2>&1 | tee build-log.txt
+          else
+            bash ./build.sh config.toml 2>&1 | tee build-log.txt
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: $GITHUB_REPOSITORY
@@ -173,4 +182,19 @@ jobs:
           else
             echo "no changes!"
           fi
+
+      # Save the build log as a downloadable zip on the run page, for
+      # debugging. Runs even if the build failed (always()), on manual
+      # Build Modules runs and on CI-called runs alike. Skipped when
+      # nothing was built (SKIP=true), as there is no build log then.
+      - name: Upload build log
+        if: always() && steps.update_cfg.outputs.SKIP != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            build-log.txt
+            build.md
+          retention-days: 14
+          if-no-files-found: warn
 

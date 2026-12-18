@@ -89,6 +89,7 @@ Status as of 2026-12-18 (Google Photos re-added with MGP patches; Pinterest remo
 - The daily CI: cron `0 16 * * *` UTC; GitHub delays scheduled runs (seen at ~21:00). Manual dispatch: **CI** workflow. Force a full rebuild: **Build Modules** workflow → run with `force_all = true` (the `CI` workflow has no `force_all` input).
 - The `update` branch holds `build.md`, `build-state.txt` and a long-unused `dummy-update.json`. CI owns it; don't hand-edit `build-state.txt`. To force a rebuild deliberately, use `force_all`. To reset history deliberately, delete `build-state.txt` and then manually run the **Build Modules** workflow once (the cron alone will not re-seed it).
 - Release notes are generated from the build log; they currently contain stale YouTube/MicroG lines and can show a wrong "Skipped" list (see Known issues).
+- Every run that builds also uploads a `build-log-<run>-<attempt>` artifact (14 days, even on failure; skipped when nothing was built) holding `build-log.txt` — the full build-step output, captured with `tee` — plus `build.md`. This applies to manual Build Modules runs and CI-called runs alike (option B, chosen 2026-12-18). Download it from the Artifacts box on the run page for debugging; the whole-job log itself still isn't a file on the runner.
 - `--config-update` in `build.sh` decides what to build. `build.yml` builds and publishes a numbered release (title `Release`).
 
 ## Known issues and risks (item 1 is fixed; the rest are not — user decides)
