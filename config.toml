@@ -1,5 +1,5 @@
 # my-morphe-builder - builds patched APKs with Morphe patches
-# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushFacebook and https://github.com/Akash-Sriram/morphe-google-photos
+# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushFacebook, https://github.com/Akash-Sriram/morphe-google-photos and https://github.com/mwbra130/Retro-Bowl-College
 # see CONFIG.md for the full list of options
 enable-module-update = false # release-only flow, no Magisk module update manifests
 parallel-jobs = 1
@@ -101,3 +101,23 @@ excluded-patches = "\"Tab bar at the bottom\""
 # -Desktop ships, drop this line and the unpacker follows the patches'
 # release tag instead.
 superpack-ref = "2301cfafe97fe75510700c3d872ef7987d4183c4"
+
+[UnifiedRemote]
+app-name = "Unified Remote"
+build-mode = "apk"
+# mwbra130's bundle has patches for many apps; only "Enable Full" (on by
+# default) targets Unified Remote. patches-version = "latest" follows the
+# release (v0.0.4 on 2026-12-18).
+patches-source = "mwbra130/Retro-Bowl-College"
+patches-version = "latest"
+cli-source = "MorpheApp/morphe-cli"
+cli-version = "latest"
+# The patch targets 3.25.1 only and is not experimental, so 'auto' resolves
+# to 3.25.1 - the version APKPure serves. The package id has capital
+# letters (com.Relmtech.Remote): APKPure/apkeep need that exact spelling,
+# the lowercase form returns nothing. APKPure serves it as an XAPK, which
+# is merged before patching like Truecaller. arm64-v8a is not yet proven
+# until the first CI build; the arm64_ok guard fails loudly if wrong.
+version = "auto"
+arch = "arm64-v8a"
+apkpure-dlurl = "com.Relmtech.Remote"

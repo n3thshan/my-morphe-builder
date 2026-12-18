@@ -10,10 +10,12 @@ Fork of [j-hc/revanced-magisk-module](https://github.com/j-hc/revanced-magisk-mo
 	* **Google Photos** – [Akash-Sriram/morphe-google-photos](https://github.com/Akash-Sriram/morphe-google-photos)
 	* **Notesnook** – [hxreborn/morphe-patches](https://github.com/hxreborn/morphe-patches)
 	* **Truecaller** – [heval99/Heval-Morphe-Patches](https://github.com/heval99/Heval-Morphe-Patches)
+	* **Unified Remote** – [mwbra130/Retro-Bowl-College](https://github.com/mwbra130/Retro-Bowl-College)
 * The project supports the **arm64-v8a** architecture only.
 * Facebook is built from the Android 9+ build that APKPure serves: CI decodes its packed DEX files on the runner before patching (the patches officially target the Android 11+ build).
 * Google Photos is built from the newest non-experimental APKPure version its patches support (currently 8.0.0.1011730683). The GmsCore support patch is on, so it installs as `app.morphe.android.apps.photos` and needs MicroG/GmsCore on the phone.
 * Notesnook is built from the official 3.4.17 release, not the newest one. Its build code differs from the patch target, so CI force-applies the patches.
+* Unified Remote is built from APKPure 3.25.1, the only version its patch supports.
 
 ## Obtainium
 
