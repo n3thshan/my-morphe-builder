@@ -2,6 +2,6 @@ Facebook|SysAdminDoc/HushFacebook|-|patches-0.28.0.mpp|sha256:a07d6ed77201fab8b5
 GooglePhotos|Akash-Sriram/morphe-google-photos|-|patches-1.20.0.mpp|sha256:88df3f6ed275f124f18da85d94c9949383ed5233c45696e04b62453f3f4041d6|auto
 Notesnook|hxreborn/morphe-patches|-|patches-1.108.0.mpp|sha256:ed5941c8f6b39d1b826f34a6897aaa85a881eafd6b7bb81d513f33f1045487e2|auto
 Pinterest|SysAdminDoc/HushPinterest|-|patches-0.0.5.mpp|sha256:cc520fce5a6de00dc6c83a61cff838107f19f0e0c5a50f607d84ce3cffaff65b|14.25.0
-Truecaller|heval99/Heval-Morphe-Patches|-|patches-3.5.0.mpp|sha256:c9d6a073b52d43f8b3900a9b081c9a4dfb3ee51088f92894db37c7d0096a2e1d|auto
+Truecaller|heval99/Heval-Morphe-Patches|-|patches-3.6.0.mpp|sha256:62d6ce436f23a1b6360d7352144c4a9bf050582e4d90ee74469680770afbd888|auto
 UnifiedRemote|mwbra130/Retro-Bowl-College|-|patches-0.0.4.mpp|sha256:0b7c23ecea14532f886cfa7f9952698453a7ae67dc1687664b656879044298e9|auto
 WhatsApp|mich111discord/MightyMichs-Patches|-|patches-1.19.0.mpp|sha256:bfcb1cc2509e22fa0d2d27efa759830f6305e89e863e0e67724d110d7dbeffec|auto
