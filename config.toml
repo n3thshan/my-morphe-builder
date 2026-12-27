@@ -1,5 +1,5 @@
 # my-morphe-builder - builds patched APKs with Morphe patches
-# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushFacebook, https://github.com/Akash-Sriram/morphe-google-photos and https://github.com/mwbra130/Retro-Bowl-College
+# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushFacebook, https://github.com/RookieEnough/De-Vanced and https://github.com/mwbra130/Retro-Bowl-College
 # see CONFIG.md for the full list of options
 enable-module-update = false # release-only flow, no Magisk module update manifests
 parallel-jobs = 1
@@ -30,23 +30,26 @@ force-patch = true
 [GooglePhotos]
 app-name = "Google Photos"
 build-mode = "apk"
-patches-source = "Akash-Sriram/morphe-google-photos"
+# De-Vanced (switched to 2026-12-27 by user decision, replacing
+# Akash-Sriram/morphe-google-photos). The bundle also carries patches for
+# other apps; only the Google Photos ones apply here.
+patches-source = "RookieEnough/De-Vanced"
 patches-version = "latest"
 cli-source = "MorpheApp/morphe-cli"
 cli-version = "latest"
-# MGP v1.19.0 supports 8.0.0.1011730683 through 8.3.0.1032258758, but marks
-# 8.1.0-8.3.0 as experimental in patches-list.json. 'auto' skips experimental
-# targets, so it resolves to 8.0.0.1011730683 - the newest patch-supported
-# version APKPure serves. No force flag: a version outside the patch list
-# fails the patch step loudly instead of shipping a best-effort build.
+# De-Vanced v2.0.0 supports 8.2.1.1030128190 and 7.92.0.977185651 (neither
+# experimental). 'auto' picks the highest, 8.2.1.1030128190, which APKPure
+# serves. No force flag: a version outside the patch list fails the patch
+# step loudly instead of shipping a best-effort build.
 version = "auto"
 # APKPure serves Google Photos with separate arm64-v8a and non-arm64 builds;
 # apkeep is given arch=arm64-v8a and the arm64_ok guard rejects a wrong bundle.
 arch = "arm64-v8a"
 apkpure-dlurl = "com.google.android.apps.photos"
-# GmsCore support is on by default and renames the app to
-# app.morphe.android.apps.photos - the phone needs MicroG/GmsCore installed.
-# 'Custom branding' is off by default, so the name and icon stay stock.
+# Bundle defaults, left as-is: "Spoof features", "MicroG support" and "Fix
+# selected account persistence" are on; "Enable DCIM folders backup control"
+# is off. MicroG support renames the app to app.morphe.android.apps.photos
+# (same name as the old MGP build) - the phone needs MicroG/GmsCore.
 
 [Truecaller]
 app-name = "Truecaller"
