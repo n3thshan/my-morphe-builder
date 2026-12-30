@@ -1,6 +1,6 @@
-Facebook|SysAdminDoc/HushFacebook|-|patches-0.29.0.mpp|sha256:ef63c3b17aa41aa2dcde236aae02268b50f5aaa9e3479017e0208dcf6976313b|auto
+Facebook|SysAdminDoc/HushFacebook|-|patches-0.30.0.mpp|sha256:ea2495d7cefc023b16fc0d92cf54e54843492b711de2db38e3396beb98356ebe|auto
 GooglePhotos|RookieEnough/De-Vanced|-|patches-2.0.0.mpp|sha256:46f9601ddb3b62825e51a3ddcbc68f9287aa6bfc549be35273a75f67f7d2f64b|auto
-Notesnook|hxreborn/morphe-patches|-|patches-1.117.0.mpp|sha256:085c1007f94881901954e38c92f9e149c4758a64bfc9cc69c6af1f7937d2d1d4|auto
+Notesnook|hxreborn/morphe-patches|-|patches-1.118.0.mpp|sha256:66b926b74939acf58cee2dc84d6db60bd71569b0fb1012c2cbe17611ec71aed9|auto
 Pinterest|SysAdminDoc/HushPinterest|-|patches-0.0.5.mpp|sha256:cc520fce5a6de00dc6c83a61cff838107f19f0e0c5a50f607d84ce3cffaff65b|14.25.0
 Truecaller|heval99/Heval-Morphe-Patches|-|patches-4.0.0.mpp|sha256:63c2572dd89b5d08246acbda0e7f8376805d2dd380682552c153fa1fe0e8a9f5|auto
 UnifiedRemote|mwbra130/Retro-Bowl-College|-|patches-0.0.4.mpp|sha256:0b7c23ecea14532f886cfa7f9952698453a7ae67dc1687664b656879044298e9|auto
