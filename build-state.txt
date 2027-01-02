@@ -1,4 +1,4 @@
-Facebook|SysAdminDoc/HushFacebook|-|patches-0.30.0.mpp|sha256:0863a04faf9b56b2423d8f3d93322539fef9cb372cc5e2d9ca6c5ede9699aa42|auto
+Facebook|SysAdminDoc/HushFacebook|-|patches-0.30.0.mpp|sha256:c5c44c5ab0f1a0eb72d6f5fc37b5827dcda5588117c5ed38e7ef7e41e47401a6|589.0.0.103.55
 GooglePhotos|lokesh-sparrow/loki-patches|-|patches-3.14.0.mpp|sha256:2a58de1690d978b9aba6d4c9f6f2f71be0c84fc12926f3b4f4cb89295d58938f|auto
 Notesnook|hxreborn/morphe-patches|-|patches-1.119.0.mpp|sha256:a5f2cab8f30001752dfd1bcbf7659820b4c23f7ec498c210fac686deb9db06fa|auto
 Pinterest|SysAdminDoc/HushPinterest|-|patches-0.0.5.mpp|sha256:cc520fce5a6de00dc6c83a61cff838107f19f0e0c5a50f607d84ce3cffaff65b|14.25.0
