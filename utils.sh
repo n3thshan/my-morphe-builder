@@ -480,8 +480,13 @@ get_patch_last_supported_ver() {
 		local ver vers="" NL=$'\n'
 		while IFS= read -r line; do
 			line="${line:1:${#line}-2}"
-			ver=$(sed -n "/^Name: $line\$/,/^\$/p" <<<"$op" | sed -n "/^Compatible versions:\$/,/^\$/p" | tail -n +2)
-			vers=${ver}${NL}
+			# keep only bare version lines: list-patches also prints a
+			# "Version codes:" subsection (per-ABI codes) under Compatible
+			# versions for bundles that carry them (e.g. HushFacebook), and
+			# those lines are not versions - "Version codes:" itself was
+			# once picked as the version and failed the download.
+			ver=$(sed -n "/^Name: $line\$/,/^\$/p" <<<"$op" | sed -n "/^Compatible versions:\$/,/^\$/p" | tail -n +2 | grep -E '^v?[0-9]+(\.[0-9A-Za-z-]+)*$' || true)
+			vers=${vers}${ver}${NL}
 		done <<<"$(list_args "$inc_sel")"
 		vers=$(awk '{$1=$1}1' <<<"$vers")
 		if [ "$vers" ]; then
