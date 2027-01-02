@@ -1,4 +1,3 @@
-Facebook: 591.1.0.61.56  
 GooglePhotos: 8.4.0.1038368332  
 Notesnook: 3.4.18  
 Truecaller: 26.49.9  
