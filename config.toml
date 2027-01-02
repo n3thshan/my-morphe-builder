@@ -127,8 +127,9 @@ superpack-unpack = true
 excluded-patches = "\"Tab bar at the bottom\""
 # "Clone install under another package name" and "Disable Play Store
 # updates" are off by default in the bundle; both are turned on explicitly
-# below (user decision 2027-01-02). Clone uses the bundle's default options,
-# so Facebook installs as com.facebook.katana.hush ("Facebook Clone") beside
+# below (user decision 2027-01-02). Clone uses the bundle's default package
+# name (its app name is set to "Facebook" via patcher-args below), so
+# Facebook installs as com.facebook.katana.hush beside
 # the stock app instead of replacing it - Obtainium's id changed to match,
 # the old com.facebook.katana build must be removed by hand, and push
 # notifications may not reach the clone. "Disable Play Store updates" is
@@ -138,6 +139,11 @@ excluded-patches = "\"Tab bar at the bottom\""
 # force_all = true is needed to publish this change. First CI build still
 # has to prove the clone patch applies on the Android 9+ superpack build.
 included-patches = "\"Clone install under another package name\" \"Disable Play Store updates\""
+# The clone patch's app-name option defaults to "Facebook Clone"; the user
+# wants the copy labelled just "Facebook" (2027-01-02). patcher-args repeats
+# the clone's -e so the -O option attaches to that patch's selection.
+# config_update ignores patcher-args, so this also needs a force_all run.
+patcher-args = "-e \"Clone install under another package name\" -OcloneAppName=Facebook"
 # the -Desktop mode isn't in any release yet (v0.22.0 predates it), so the
 # fetch is pinned to a main commit (2026-11-15). Once a release with
 # -Desktop ships, drop this line and the unpacker follows the patches'
