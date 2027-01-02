@@ -33,7 +33,7 @@
       "updateHealthDismissedVersion": null
     },
     {
-      "id": "app.morphe.android.apps.photos",
+      "id": "com.google.android.apps.photos.loki",
       "url": "https://github.com/n3thshan/my-morphe-builder",
       "author": "n3thshan",
       "name": "Google Photos",

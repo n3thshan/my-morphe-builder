@@ -1,5 +1,5 @@
 # my-morphe-builder - builds patched APKs with Morphe patches
-# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushFacebook, https://github.com/RookieEnough/De-Vanced and https://github.com/mwbra130/Retro-Bowl-College
+# see https://github.com/hxreborn/morphe-patches, https://github.com/heval99/Heval-Morphe-Patches, https://github.com/SysAdminDoc/HushFacebook, https://github.com/lokesh-sparrow/loki-patches and https://github.com/mwbra130/Retro-Bowl-College
 # see CONFIG.md for the full list of options
 enable-module-update = false # release-only flow, no Magisk module update manifests
 parallel-jobs = 1
@@ -30,26 +30,39 @@ force-patch = true
 [GooglePhotos]
 app-name = "Google Photos"
 build-mode = "apk"
-# De-Vanced (switched to 2026-12-27 by user decision, replacing
-# Akash-Sriram/morphe-google-photos). The bundle also carries patches for
-# other apps; only the Google Photos ones apply here.
-patches-source = "RookieEnough/De-Vanced"
+# Loki Patches (switched to 2027-01-02 by user decision, replacing
+# RookieEnough/De-Vanced, which had replaced Akash-Sriram/morphe-google-photos).
+# The bundle also carries patches for other apps; only the Google Photos
+# ones apply here.
+patches-source = "lokesh-sparrow/loki-patches"
 patches-version = "latest"
 cli-source = "MorpheApp/morphe-cli"
 cli-version = "latest"
-# De-Vanced v2.0.0 supports 8.2.1.1030128190 and 7.92.0.977185651 (neither
-# experimental). 'auto' picks the highest, 8.2.1.1030128190, which APKPure
-# serves. No force flag: a version outside the patch list fails the patch
-# step loudly instead of shipping a best-effort build.
+# Loki v3.14.0 supports 8.4.0.1038368332 only (not experimental), so 'auto'
+# picks it, and the APKPure API serves it (checked 2027-01-02). No force
+# flag: a version outside the patch list fails the patch step loudly instead
+# of shipping a best-effort build.
 version = "auto"
 # APKPure serves Google Photos with separate arm64-v8a and non-arm64 builds;
 # apkeep is given arch=arm64-v8a and the arm64_ok guard rejects a wrong bundle.
 arch = "arm64-v8a"
 apkpure-dlurl = "com.google.android.apps.photos"
-# Bundle defaults, left as-is: "Spoof features", "MicroG support" and "Fix
-# selected account persistence" are on; "Enable DCIM folders backup control"
-# is off. MicroG support renames the app to app.morphe.android.apps.photos
-# (same name as the old MGP build) - the phone needs MicroG/GmsCore.
+# Bundle defaults are left as-is (no included/excluded patches): on by
+# default are "Unlimited backup (Pixel XL)", "GmsCore support",
+# "Install next to the original", "Only real camera photos count as Camera"
+# (the Loki equivalent of the old DCIM backup control - only DCIM/Camera
+# counts as Camera; other folders are picked in Backup > Backup device
+# folders), "Editor tools", "Backup doctor", "Clean shares",
+# "Removable storage" and "Storage audit". Off by default (left off):
+# "AMOLED black (Google Photos)", "Hide AI", "Hide promos" and
+# "Liquid Glass".
+# "Install next to the original" installs the app as
+# com.google.android.apps.photos.loki beside the stock Photos (user decision
+# 2027-01-02) - so Obtainium's id changed to match, the old
+# app.morphe.android.apps.photos build must be removed by hand, and the
+# phone needs MicroG-RE 8 or newer signed in to the same Google account.
+# Loki Patches adds its own menu in the app (tap the account avatar).
+# First CI build still has to prove it.
 
 [Truecaller]
 app-name = "Truecaller"
