@@ -47,15 +47,19 @@ version = "auto"
 # apkeep is given arch=arm64-v8a and the arm64_ok guard rejects a wrong bundle.
 arch = "arm64-v8a"
 apkpure-dlurl = "com.google.android.apps.photos"
-# Bundle defaults are left as-is (no included/excluded patches): on by
-# default are "Unlimited backup (Pixel XL)", "GmsCore support",
-# "Install next to the original", "Only real camera photos count as Camera"
-# (the Loki equivalent of the old DCIM backup control - only DCIM/Camera
-# counts as Camera; other folders are picked in Backup > Backup device
-# folders), "Editor tools", "Backup doctor", "Clean shares",
-# "Removable storage" and "Storage audit". Off by default (left off):
-# "AMOLED black (Google Photos)", "Hide AI", "Hide promos" and
-# "Liquid Glass".
+# Bundle defaults: on by default are "Unlimited backup (Pixel XL)",
+# "GmsCore support", "Install next to the original", "Only real camera
+# photos count as Camera" (the Loki equivalent of the old DCIM backup
+# control - only DCIM/Camera counts as Camera; other folders are picked in
+# Backup > Backup device folders), "Editor tools", "Backup doctor",
+# "Clean shares", "Removable storage" and "Storage audit". Three more are
+# turned on explicitly below (user decision 2027-01-02): "AMOLED black
+# (Google Photos)", "Hide AI (Google Photos)" and "Hide promos (Google
+# Photos)" - all off by default in the bundle. "Liquid Glass" stays off.
+# Changing included-patches does not retrigger a daily build
+# (config_update ignores it) - a one-off Build Modules run with
+# force_all = true is needed to publish this change.
+included-patches = "\"AMOLED black (Google Photos)\" \"Hide AI (Google Photos)\" \"Hide promos (Google Photos)\""
 # "Install next to the original" installs the app as
 # com.google.android.apps.photos.loki beside the stock Photos (user decision
 # 2027-01-02) - so Obtainium's id changed to match, the old
