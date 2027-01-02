@@ -52,14 +52,15 @@ apkpure-dlurl = "com.google.android.apps.photos"
 # photos count as Camera" (the Loki equivalent of the old DCIM backup
 # control - only DCIM/Camera counts as Camera; other folders are picked in
 # Backup > Backup device folders), "Editor tools", "Backup doctor",
-# "Clean shares", "Removable storage" and "Storage audit". Three more are
-# turned on explicitly below (user decision 2027-01-02): "AMOLED black
-# (Google Photos)", "Hide AI (Google Photos)" and "Hide promos (Google
-# Photos)" - all off by default in the bundle. "Liquid Glass" stays off.
+# "Clean shares", "Removable storage" and "Storage audit". The other four
+# are turned on explicitly below (user decisions 2027-01-02): "AMOLED black
+# (Google Photos)", "Hide AI (Google Photos)", "Hide promos (Google
+# Photos)" and "Liquid Glass (Google Photos)" - all off by default in the
+# bundle. So all 13 Google Photos patches now apply.
 # Changing included-patches does not retrigger a daily build
 # (config_update ignores it) - a one-off Build Modules run with
 # force_all = true is needed to publish this change.
-included-patches = "\"AMOLED black (Google Photos)\" \"Hide AI (Google Photos)\" \"Hide promos (Google Photos)\""
+included-patches = "\"AMOLED black (Google Photos)\" \"Hide AI (Google Photos)\" \"Hide promos (Google Photos)\" \"Liquid Glass (Google Photos)\""
 # "Install next to the original" installs the app as
 # com.google.android.apps.photos.loki beside the stock Photos (user decision
 # 2027-01-02) - so Obtainium's id changed to match, the old
